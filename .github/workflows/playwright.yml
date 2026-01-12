@@ -1,0 +1,23 @@
+name: Playwright BDD CI
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3        
+    - uses: actions/setup-python@v4   
+      with:
+        python-version: '3.11'
+    - run: |
+        pip install -r requirements.txt
+        playwright install
+    - run: |
+        pytest --html=report.html --self-contained-html
+    - uses: actions/upload-artifact@v3
+      with:
+        name: TestReport
+        path: report.html
